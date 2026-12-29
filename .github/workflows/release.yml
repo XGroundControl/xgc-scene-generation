@@ -168,7 +168,6 @@ jobs:
             --ci-workflow-ref "$GITHUB_WORKFLOW_REF"
 
       - name: Upload deb artifacts
-        if: ${{ inputs.prepare_action == 'release' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: xgc2-scene-generation-release-debs-${{ matrix.name }}
