@@ -1,0 +1,15 @@
+XGC Scene Generation
+Copyright (c) 2026 XGC Team
+
+The Python scene runtime and CPU world LiDAR library use the MIT license
+in LICENSE. The cluttered environment generator retains the MIT terms in
+generators/cluttered_environment/LICENSE. The GCOPTER geometry helpers
+use LICENSES/ZJU-FAST-Lab-GCOPTER-LICENSE.txt.
+
+Mockamap and its PerlinNoise implementation use GPL-3.0-only. See
+generators/mockamap/NOTICE and LICENSES/GPL-3.0-only.txt. The Mockamap
+Debian package includes the corresponding source and rebuild instructions.
+
+The SDK input check in .xgc2/scripts/python-sdk.sh uses
+LicenseRef-XGC-NonCommercial-1.0. See LICENSES for the full text.
+It is a build tool and is not part of a distributed ROS package.
