@@ -1,0 +1,69 @@
+{
+  "schema": "xgc.interfaces.v1",
+  "owner": "xgc-scene-generation",
+  "provides": [],
+  "consumes": [
+    {
+      "id": "geometry.python",
+      "major": 1,
+      "owner": "xgc-math",
+      "minimum": "python3-xgc-math-geometry",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "client",
+      "install": "required",
+      "release": "verify",
+      "callsite": "runtime/scene_runtime/src/xgc2_scene_runtime/document.py",
+      "test": "runtime/scene_runtime/test/test_scene_consumers.py"
+    },
+    {
+      "id": "math.geometry",
+      "major": 1,
+      "owner": "xgc-math",
+      "minimum": "libxgc-math-geometry-dev",
+      "phases": [
+        "build"
+      ],
+      "surface": "headers",
+      "install": "none",
+      "release": "rebuild",
+      "callsite": "sensors/world_lidar/include/xgc2_world_lidar/scene_conversion.h",
+      "test": ".xgc2/scripts/check_installed_packages.sh",
+      "producer_output": "libxgc-math-geometry-dev",
+      "ci_input": true,
+      "requires": true
+    },
+    {
+      "id": "math.scene",
+      "major": 1,
+      "owner": "xgc-math",
+      "minimum": "libxgc-math-scene-dev",
+      "phases": [
+        "build"
+      ],
+      "surface": "headers",
+      "install": "none",
+      "release": "rebuild",
+      "callsite": "sensors/world_lidar/src/world_lidar.cpp",
+      "test": ".xgc2/scripts/check_installed_packages.sh",
+      "producer_output": "libxgc-math-scene-dev",
+      "ci_input": true,
+      "requires": true
+    },
+    {
+      "id": "xrpc.python",
+      "major": 1,
+      "owner": "xgc-xrpc",
+      "minimum": "python3-xgc-xrpc",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "client",
+      "install": "required",
+      "release": "verify",
+      "callsite": "runtime/scene_runtime/scripts/scene_command.py",
+      "test": "runtime/scene_runtime/test/test_scene_consumers.py"
+    }
+  ]
+}

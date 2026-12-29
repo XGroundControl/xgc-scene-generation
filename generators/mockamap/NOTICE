@@ -1,0 +1,17 @@
+mockamap
+William.Wu and contributors
+https://github.com/HKUST-Aerial-Robotics/mockamap
+GPL version 3 as stated in the upstream package.xml (blob 8feb28f6596955fbd1cacd650d1896b79e9ce533).
+
+PerlinNoise
+Original Java implementation copyright 2002 Ken Perlin.
+C++ translation copyright 2012 Sol from www.solarianprogrammer.com.
+https://github.com/sol-prog/Perlin_Noise
+GPL version 3 as stated in README.md (blob 99938b668ce1e595a3694d6f467b0e9c69ae394c).
+The mockamap adaptations are in include/perlinnoise.hpp and src/perlinnoise.cpp.
+Their upstream blobs are fd525c8899789c5351ac58210a715f971decd698 and
+c5d96feb796c8690bb6d5b87663577377df06672. The local headers identify C++14.
+
+This distribution includes ROS Noetic packaging and frame selection changes
+by the XGC Team. The corresponding source and the full GPL version 3 license
+are distributed with the mockamap binary package.

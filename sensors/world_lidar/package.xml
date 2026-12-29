@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>xgc2_world_lidar</name>
+  <version>0.1.0</version>
+  <description>ROS-free world-frame lidar and surface-sampling numerical libraries.
+    Live Scene sensing is owned by the C++ Scene adapter.</description>
+  <maintainer email="apt@xgroundcontrol.com">XGroundControl Maintainers</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>eigen</depend>
+  <depend version_gte="0.6.0-12~focal">libxgc-math-scene-dev</depend>
+
+</package>

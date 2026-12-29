@@ -1,0 +1,58 @@
+cmake_minimum_required(VERSION 3.16)
+project(xgc2_world_lidar)
+
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 17)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
+endif()
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+find_package(Eigen3 REQUIRED)
+find_package(xgc_math CONFIG REQUIRED COMPONENTS scene)
+find_package(Threads REQUIRED)
+find_package(catkin QUIET)
+if(catkin_FOUND)
+  catkin_package(INCLUDE_DIRS include LIBRARIES ${PROJECT_NAME})
+endif()
+include_directories(include ${EIGEN3_INCLUDE_DIR})
+add_library(${PROJECT_NAME} STATIC
+  src/world_lidar.cpp src/scene_conversion.cpp
+  src/scan_pool.cpp src/sensor_metadata.cpp)
+set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(${PROJECT_NAME} PUBLIC Threads::Threads xgc_math::scene)
+if(TARGET Eigen3::Eigen)
+  target_link_libraries(${PROJECT_NAME} PUBLIC Eigen3::Eigen)
+else()
+  target_include_directories(${PROJECT_NAME} PUBLIC ${EIGEN3_INCLUDE_DIR})
+endif()
+
+enable_testing()
+foreach(suite world_lidar scene_sources observation_contract ring_geometry sensor_metadata)
+  add_executable(test_${suite} test/test_${suite}.cpp)
+  target_link_libraries(test_${suite} PRIVATE ${PROJECT_NAME})
+  add_test(NAME test_${suite} COMMAND test_${suite})
+endforeach()
+# Fleet scan benchmark (not a test): see the usage at the top of the source.
+add_executable(bench_world_lidar test/bench_world_lidar.cpp)
+target_link_libraries(bench_world_lidar PRIVATE ${PROJECT_NAME})
+
+if(catkin_FOUND)
+  install(TARGETS ${PROJECT_NAME} ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION})
+  install(DIRECTORY include/${PROJECT_NAME}/ DESTINATION ${CATKIN_PACKAGE_INCLUDE_DESTINATION})
+  install(DIRECTORY config/ DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/config)
+  if(CATKIN_ENABLE_TESTING)
+    catkin_add_gtest(${PROJECT_NAME}_core_test test/core_gtest.cpp)
+    if(TARGET ${PROJECT_NAME}_core_test)
+      target_link_libraries(${PROJECT_NAME}_core_test ${PROJECT_NAME})
+    endif()
+  endif()
+endif()
+
+option(XGC_WORLD_LIDAR_GPU "Unsupported in CPU-only xgc-scene-generation builds" OFF)
+if(XGC_WORLD_LIDAR_GPU)
+  message(FATAL_ERROR
+    "XGC_WORLD_LIDAR_GPU=ON is not supported in this CPU-only xgc-scene-generation build; "
+    "Select the CPU target or configure an independent renderer.")
+endif()

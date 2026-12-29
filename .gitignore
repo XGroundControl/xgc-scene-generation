@@ -1,0 +1,11 @@
+/build/
+/devel/
+/install/
+/install-root/
+/debs/
+/.work/
+*.deb
+
+# Python runtime bytecode is regenerated locally.
+__pycache__/
+*.py[cod]
