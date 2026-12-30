@@ -170,7 +170,7 @@ jobs:
       - name: Upload deb artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: xgc2-scene-generation-release-debs-${{ matrix.name }}
+          name: xgc-scene-generation-release-debs-${{ matrix.name }}
           path: |
             debs/*.deb
             .ci/build-manifests/*.json
